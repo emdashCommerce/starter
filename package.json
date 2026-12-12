@@ -32,6 +32,7 @@
 		"@astrojs/react": "^5.0.0",
 		"@astrojs/sitemap": "^3.4.0",
 		"@dashcommerce/core": "^0.6.0",
+		"@dashcommerce/mailer": "^0.1.0",
 		"@dashcommerce/newsletter": "^0.1.0",
 		"@emdash-cms/cloudflare": "^1.7.1",
 		"@stripe/react-stripe-js": "^6.0.0",
