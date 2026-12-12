@@ -9,9 +9,9 @@
         "@astrojs/node": "^10.0.0",
         "@astrojs/react": "^5.0.0",
         "@astrojs/sitemap": "^3.4.0",
-        "@dashcommerce/core": "^0.6.0",
-        "@dashcommerce/mailer": "^0.2.0",
-        "@dashcommerce/newsletter": "^0.2.0",
+        "@dashcommerce/core": "^0.7.0",
+        "@dashcommerce/mailer": "^0.3.0",
+        "@dashcommerce/newsletter": "^0.3.0",
         "@emdash-cms/cloudflare": "^1.7.1",
         "@stripe/react-stripe-js": "^6.0.0",
         "@stripe/stripe-js": "^9.0.0",
@@ -191,11 +191,11 @@
 
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
-    "@dashcommerce/core": ["@dashcommerce/core@0.6.0", "", { "peerDependencies": { "emdash": ">=0.37.0 <0.38.0 || >=1.1.0 <1.8.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["react", "react-dom"], "bin": { "dashcommerce-merge-seed": "dist/cli/merge-seed.js" } }, "sha512-73p86DBw7sd3OxyDkiYGFfb9wRDoxkAdYO/kRJtwNH0KI5wfc8fhiqi2gSyUUHKSJJm/HDmhxiiNuT5GbbjTeg=="],
+    "@dashcommerce/core": ["@dashcommerce/core@0.7.0", "", { "peerDependencies": { "emdash": ">=0.37.0 <0.38.0 || >=1.1.0 <1.8.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["react", "react-dom"], "bin": { "dashcommerce-merge-seed": "dist/cli/merge-seed.js" } }, "sha512-CQ7NO1qVql2tE9lD563Y2lL2LpuOr0fS1o/l7/e1ZDBjCOUleUaUrSAoZDk9EaCMINZqlDoxpn0mDMn73AdEdg=="],
 
-    "@dashcommerce/mailer": ["@dashcommerce/mailer@0.2.0", "", { "peerDependencies": { "emdash": ">=0.37.0 <0.38.0 || >=1.1.0 <1.8.0", "nodemailer": "^6.9.0 || ^7.0.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["emdash", "nodemailer", "react", "react-dom"] }, "sha512-EFog4S4OUrgeyY6sUaNiy4qXpynH9RPUlYSVViguSI/tg1PdYHOLMdCdtU3Ug59MjrCrpG5MEwjQEO+WE0ASvA=="],
+    "@dashcommerce/mailer": ["@dashcommerce/mailer@0.3.0", "", { "peerDependencies": { "emdash": ">=0.37.0 <0.38.0 || >=1.1.0 <1.8.0", "nodemailer": "^6.9.0 || ^7.0.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["emdash", "nodemailer", "react", "react-dom"] }, "sha512-/NlETKJn0u9nsATqb7HWuZMvTXB2HoaiOxunILgWyTSFJ5cfMYqosQ7qFGlWY/CBvYssZALJ8lfwv0pfIctaUw=="],
 
-    "@dashcommerce/newsletter": ["@dashcommerce/newsletter@0.2.0", "", { "peerDependencies": { "emdash": ">=0.37.0 <0.38.0 || >=1.1.0 <1.8.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["emdash", "react", "react-dom"] }, "sha512-o3tROCePBqxKq4lvKOqGIvTw+B/zA9rPe8MI/f9SOMduOlDDxIzFA1K/gsJe1jfDJcKgH7lLe/UuNE9yhd93mw=="],
+    "@dashcommerce/newsletter": ["@dashcommerce/newsletter@0.3.0", "", { "peerDependencies": { "emdash": ">=0.37.0 <0.38.0 || >=1.1.0 <1.8.0", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["emdash", "react", "react-dom"] }, "sha512-Y8R5VrvC4Rmu0GmZzS2eNq0mxbVy5NGDuhsnr4u1ZWtFwvKdBwYPQLV+lfwOl4yuOH9K1/FK4FC3VBTTW5/AuQ=="],
 
     "@date-fns/tz": ["@date-fns/tz@1.5.0", "", {}, "sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg=="],
 
