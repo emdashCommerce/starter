@@ -6,7 +6,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
-		"build": "DEPLOY_TARGET=cloudflare astro build && node scripts/patch-wrangler-config.mjs",
+		"build": "DEPLOY_TARGET=cloudflare node scripts/astro-build.mjs && node scripts/patch-wrangler-config.mjs",
 		"preview": "astro preview",
 		"start": "node ./dist/server/entry.mjs",
 		"seed": "emdash seed --on-conflict=update",
@@ -17,7 +17,7 @@
 		"cf:d1:create": "wrangler d1 create dashcommerce-demo",
 		"cf:d1:seed": "node scripts/cf-d1-seed.mjs",
 		"typecheck": "astro check",
-		"build:node": "astro build"
+		"build:node": "node scripts/astro-build.mjs"
 	},
 	"emdash": {
 		"label": "DashCommerce Starter",
