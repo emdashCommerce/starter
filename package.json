@@ -60,6 +60,6 @@
 	],
 	"license": "MIT",
 	"patchedDependencies": {
-		"emdash@1.7.1": "patches/emdash@1.7.1.patch"
+		"emdash@1.8.0": "patches/emdash@1.8.0.patch"
 	}
 }
