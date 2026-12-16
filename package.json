@@ -1,6 +1,6 @@
 {
 	"name": "@dashcommerce/starter",
-	"version": "0.3.17",
+	"version": "0.3.18",
 	"private": true,
 	"description": "DashCommerce starter — a full Astro commerce site. Clone, configure Stripe keys, go.",
 	"type": "module",
@@ -31,8 +31,8 @@
 		"@astrojs/node": "^10.0.0",
 		"@astrojs/react": "^5.0.0",
 		"@astrojs/sitemap": "^3.4.0",
-		"@dashcommerce/core": "^0.9.0",
-		"@dashcommerce/mailer": "^0.3.1",
+		"@dashcommerce/core": "^0.9.1",
+		"@dashcommerce/mailer": "^0.4.0",
 		"@dashcommerce/newsletter": "^0.3.1",
 		"@emdash-cms/cloudflare": "^1.8.0",
 		"@stripe/react-stripe-js": "^6.0.0",
