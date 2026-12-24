@@ -1031,6 +1031,131 @@ const siteTextCollection = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
+//  Appearance: template look-and-feel (merchant, not skin)
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// Layout and chrome belong to the template (docs/specs/templates-and-skins.md
+// §5.1.1 / §5.4). Skins restyle via html[data-skin] and these data-* hooks.
+// Editors change them under Content → Appearance (slug `main`). Preview:
+// ?header=centered&decorative=wild&radius=pill when allowSkinPreview is on,
+// the visitor is an admin, or APPEARANCE_PREVIEW=1.
+//
+const appearanceCollection = {
+	slug: "appearance",
+	label: "Appearance",
+	labelSingular: "Appearance",
+	description:
+		"Header layout, decorative type, and look-and-feel for the storefront. Skins still own colour and (when Font pairing is Skin) typefaces. Preview query keys: header, decorative, radius, density, fonts, cards, announcement, footer.",
+	icon: "palette",
+	supports: ["drafts"],
+	fields: [
+		{
+			slug: "header_layout",
+			label: "Header layout",
+			type: "select",
+			required: false,
+			defaultValue: "classic",
+			options: [
+				{ value: "classic", label: "Classic — logo left, nav center, utilities right" },
+				{ value: "centered", label: "Centered — brand in the middle, nav split either side" },
+				{ value: "overlay", label: "Overlay — transparent over the homepage hero" },
+				{ value: "search-first", label: "Search first — catalogue search bar + category sub-bar" },
+				{ value: "stacked", label: "Stacked — brand/utilities on top, full-width nav below" },
+				{ value: "minimal", label: "Minimal — drawer trigger, centered logo, search + cart" },
+			],
+			help: "Six storefront headers. All keep search, account and cart. Skins style every layout; they must not force one.",
+		},
+		{
+			slug: "decorative_text",
+			label: "Decorative text",
+			type: "select",
+			required: false,
+			defaultValue: "mild",
+			options: [
+				{ value: "off", label: "Off — functional headings only" },
+				{ value: "mild", label: "Mild — restrained editorial kickers (default)" },
+				{ value: "wild", label: "Wild — oversized watermarks and display flourishes" },
+			],
+			help: "Off hides eyebrows, marquees, ghost type and ornamental kickers. Mild is the starter's current look. Wild adds ambient watermarks.",
+		},
+		{
+			slug: "radius",
+			label: "Corner radius",
+			type: "select",
+			required: false,
+			defaultValue: "soft",
+			options: [
+				{ value: "sharp", label: "Sharp — square corners" },
+				{ value: "soft", label: "Soft — modest rounding" },
+				{ value: "pill", label: "Pill — fully rounded buttons and inputs" },
+			],
+		},
+		{
+			slug: "density",
+			label: "Density",
+			type: "select",
+			required: false,
+			defaultValue: "balanced",
+			options: [
+				{ value: "compact", label: "Compact — tighter padding and grids" },
+				{ value: "balanced", label: "Balanced" },
+				{ value: "airy", label: "Airy — more space between sections" },
+			],
+		},
+		{
+			slug: "font_pairing",
+			label: "Font pairing",
+			type: "select",
+			required: false,
+			defaultValue: "skin",
+			options: [
+				{ value: "skin", label: "Skin — use the active skin (or the default theme)" },
+				{ value: "editorial", label: "Editorial — Fraunces + Newsreader" },
+				{ value: "modern", label: "Modern — Outfit sans" },
+				{ value: "mono", label: "Mono — IBM Plex Mono" },
+			],
+			help: "Skin leaves --font-* to the active skin so uploaded skins keep their typefaces.",
+		},
+		{
+			slug: "card_ratio",
+			label: "Product card image",
+			type: "select",
+			required: false,
+			defaultValue: "landscape",
+			options: [
+				{ value: "portrait", label: "Portrait (3:4)" },
+				{ value: "square", label: "Square (1:1)" },
+				{ value: "landscape", label: "Landscape (4:3)" },
+			],
+		},
+		{
+			slug: "announcement_style",
+			label: "Announcement bar",
+			type: "select",
+			required: false,
+			defaultValue: "minimal",
+			options: [
+				{ value: "off", label: "Off" },
+				{ value: "minimal", label: "Minimal — static strip" },
+				{ value: "accent", label: "Accent — gold bar" },
+			],
+		},
+		{
+			slug: "footer_layout",
+			label: "Footer layout",
+			type: "select",
+			required: false,
+			defaultValue: "columns",
+			options: [
+				{ value: "columns", label: "Columns — brand, menus, newsletter" },
+				{ value: "minimal", label: "Minimal — brand and legal only" },
+				{ value: "editorial", label: "Editorial — large tagline, menus, no newsletter" },
+			],
+		},
+	],
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
 //  Section headers: per-section homepage / page bands
 // ─────────────────────────────────────────────────────────────────────────────
 //
@@ -1459,6 +1584,24 @@ const demoAnnouncements: GenericEntry[] = [
 	},
 ];
 
+const demoAppearance: GenericEntry[] = [
+	{
+		id: "appearance-main",
+		slug: "main",
+		status: "published",
+		data: {
+			header_layout: "classic",
+			decorative_text: "mild",
+			radius: "soft",
+			density: "balanced",
+			font_pairing: "skin",
+			card_ratio: "landscape",
+			announcement_style: "minimal",
+			footer_layout: "columns",
+		},
+	},
+];
+
 const demoSiteText: GenericEntry[] = [
 	{
 		id: "site-text-main",
@@ -1772,6 +1915,7 @@ const seed = {
 		categoryTilesCollection,
 		announcementsCollection,
 		siteTextCollection,
+		appearanceCollection,
 		sectionHeadersCollection,
 	],
 	taxonomies: [...productTaxonomies, postTaxonomy],
@@ -1794,11 +1938,12 @@ const seed = {
 		category_tiles: demoCategoryTiles,
 		announcements: demoAnnouncements,
 		site_text: demoSiteText,
+		appearance: demoAppearance,
 		section_headers: demoSectionHeaders,
 	},
 };
 
 writeFileSync(".emdash/seed.json", JSON.stringify(seed, null, "\t") + "\n");
 console.log(
-	`Wrote .emdash/seed.json with ${demoProducts.length} products, ${demoHeroSlides.length} hero slides, ${demoPosts.length} posts, ${demoBanners.length} banner, ${demoTrustItems.length} trust items, ${demoCategoryTiles.length} category tiles, ${demoAnnouncements.length} announcements, ${demoSiteText.length} site_text entry, ${demoSectionHeaders.length} section headers, and 5 menus (primary + 4 footer).`,
+	`Wrote .emdash/seed.json with ${demoProducts.length} products, ${demoHeroSlides.length} hero slides, ${demoPosts.length} posts, ${demoBanners.length} banner, ${demoTrustItems.length} trust items, ${demoCategoryTiles.length} category tiles, ${demoAnnouncements.length} announcements, ${demoSiteText.length} site_text entry, ${demoAppearance.length} appearance entry, ${demoSectionHeaders.length} section headers, and 5 menus (primary + 4 footer).`,
 );

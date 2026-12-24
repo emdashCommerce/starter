@@ -266,9 +266,67 @@ This is a *starting point*, not a framework. Everything is standard Astro — ed
 - **Layout + brand:** `src/layouts/Shop.astro`, `src/components/Header.astro`, `src/styles/global.css`
 - **Homepage sections:** admin under **Pages → Home** (hero, featured grid, blog teaser, value props)
 - **Nav / footer:** admin under **DashCommerce → Menus** (nested up to 4 levels, with mega-menu columns)
+- **Look and feel:** admin under **Content → Appearance** (header layout, decorative type, radius, density, fonts, product cards, announcement bar, footer)
 - **Product tile + detail:** the starter copies components out of `@dashcommerce/core/astro/components/*`; edit the local copies freely, or drop in your own
 
 The plugin itself is `@dashcommerce/core` on npm. Don't fork it — customize at the site level and file an issue if the core needs to change.
+
+## Appearance (theme customizer)
+
+Merchants pick layouts the same way Shopify Dawn or Flatsome expose header and style presets. Values persist on the `appearance` collection (slug `main`) and land on `<html>` as `data-*` attributes so every DashCommerce skin — default or uploaded — can style the combinations. Font pairing `skin` leaves `--font-*` to the active skin.
+
+| Setting | `data-*` | Options | Default |
+|---|---|---|---|
+| Header layout | `data-header-layout` | `classic` · `centered` · `overlay` · `search-first` · `stacked` · `minimal` | `classic` |
+| Decorative text | `data-decorative` | `off` · `mild` · `wild` | `mild` |
+| Corner radius | `data-radius` | `sharp` · `soft` · `pill` | `soft` |
+| Density | `data-density` | `compact` · `balanced` · `airy` | `balanced` |
+| Font pairing | `data-font-pairing` | `skin` · `editorial` · `modern` · `mono` | `skin` |
+| Product card image | `data-card-ratio` | `portrait` · `square` · `landscape` | `landscape` |
+| Announcement bar | `data-announcement-style` | `off` · `minimal` · `accent` | `minimal` |
+| Footer | `data-footer-layout` | `columns` · `minimal` · `editorial` | `columns` |
+
+**Headers**
+
+- `classic` — logo left, primary nav center, search / account / cart right
+- `centered` — brand in the middle, nav split either side
+- `overlay` — transparent over the homepage hero; solid sticky bar on scroll and on inner pages
+- `search-first` — full-width search in the header, category links in a sub-bar
+- `stacked` — brand + search + cart on top, full-width category bar below
+- `minimal` — drawer trigger left, logo centered, search + cart right
+
+**Decorative text**
+
+- `off` — functional headings and copy only (no eyebrows, marquees, ghost watermarks, ornamental kickers)
+- `mild` — restrained editorial kickers
+- `wild` — oversized display watermarks and section flourishes
+
+Env defaults (optional, before the collection is seeded) use `APPEARANCE_HEADER_LAYOUT`, `APPEARANCE_DECORATIVE_TEXT`, `APPEARANCE_RADIUS`, `APPEARANCE_DENSITY`, `APPEARANCE_FONT_PAIRING`, `APPEARANCE_CARD_RATIO`, `APPEARANCE_ANNOUNCEMENT_STYLE`, `APPEARANCE_FOOTER_LAYOUT`. See `.env.example`.
+
+### Preview query overrides
+
+When preview is allowed (signed-in admin, DashCommerce **allowSkinPreview**, or `APPEARANCE_PREVIEW=1`), these query keys override the stored settings for that request. They never reach the canonical URL and the page is `noindex`.
+
+```
+/?header=centered&decorative=wild&radius=pill&density=airy
+/?header=overlay
+/?header=search-first&fonts=editorial&cards=portrait
+/?header=stacked&footer=editorial&announcement=accent
+/?header=minimal&decorative=off&radius=sharp&density=compact
+```
+
+| Query | Values |
+|---|---|
+| `header` | `classic` `centered` `overlay` `search-first` `stacked` `minimal` |
+| `decorative` | `off` `mild` `wild` |
+| `radius` | `sharp` `soft` `pill` |
+| `density` | `compact` `balanced` `airy` |
+| `fonts` | `skin` `editorial` `modern` `mono` |
+| `cards` | `portrait` `square` `landscape` |
+| `announcement` | `off` `minimal` `accent` |
+| `footer` | `columns` `minimal` `editorial` |
+
+Search from any header posts to `/shop?q=`. Catalog type tabs keep the query.
 
 ## License
 

@@ -11,6 +11,14 @@ import {
   t,
   withoutSkinParam,
 } from "@dashcommerce/core/astro";
+import {
+  appearanceFontsHref,
+  appearanceHtmlAttrs,
+  hasAppearancePreviewParam,
+  isHomePath,
+  resolveAppearance,
+  withoutAppearanceParams,
+} from "../lib/appearance";
 
 interface Props {
   /**
@@ -70,14 +78,20 @@ const ogImage = image ?? "/og-default.png";
 // a `?skin=<id>` preview for admins (or anyone, when the store allows skin
 // previews). Without one the template's default look applies unchanged.
 const skin = await getActiveSkin(Astro);
+const appearance = await resolveAppearance(Astro);
+const appearanceAttrs = appearanceHtmlAttrs(appearance);
+const pairingFonts = appearanceFontsHref(appearance.fontPairing);
 const sfText = await loadStorefrontTextOverrides();
+const isHome = isHomePath(Astro.url.pathname);
 // A preview parameter never reaches the canonical URL, and preview pages
 // are not indexed.
-const canonical = withoutSkinParam(canonicalProp);
+const canonical = withoutAppearanceParams(withoutSkinParam(canonicalProp));
 const isSkinPreview = hasSkinPreviewParam(Astro.url);
-// A preview (from ?skin= or the dc_skin cookie) is per visitor: keep it out
-// of shared caches so a CDN never serves one visitor's preview to another.
-if (isSkinPreview || skin?.preview) {
+const isAppearancePreview = appearance.preview && hasAppearancePreviewParam(Astro.url);
+// A preview (from ?skin= / appearance query or the dc_skin cookie) is per
+// visitor: keep it out of shared caches so a CDN never serves one visitor's
+// preview to another.
+if (isSkinPreview || isAppearancePreview || skin?.preview) {
   Astro.response.headers.set("Cache-Control", "private, no-store");
 }
 ---
@@ -85,6 +99,8 @@ if (isSkinPreview || skin?.preview) {
 <html
   lang="en"
   data-skin={skin?.id}
+  data-page={isHome ? "home" : "inner"}
+  {...appearanceAttrs}
   style={skin ? `color-scheme: ${skin.colorScheme}` : undefined}
 >
   <head>
@@ -93,7 +109,7 @@ if (isSkinPreview || skin?.preview) {
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
-    {isSkinPreview && <meta name="robots" content="noindex" />}
+    {(isSkinPreview || isAppearancePreview) && <meta name="robots" content="noindex" />}
     {meta.favicon?.url && (
       <link rel="icon" href={meta.favicon.url} />
     )}
@@ -119,6 +135,10 @@ if (isSkinPreview || skin?.preview) {
     <meta name="twitter:image" content={ogImage} />
 
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+
+    {pairingFonts && (
+      <link rel="stylesheet" href={pairingFonts} />
+    )}
 
     <!-- Active skin: fonts + stylesheet, after the default theme so the skin wins -->
     <SkinHead skin={skin} />

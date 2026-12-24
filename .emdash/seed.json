@@ -946,6 +946,205 @@
 			]
 		},
 		{
+			"slug": "appearance",
+			"label": "Appearance",
+			"labelSingular": "Appearance",
+			"description": "Header layout, decorative type, and look-and-feel for the storefront. Skins still own colour and (when Font pairing is Skin) typefaces. Preview query keys: header, decorative, radius, density, fonts, cards, announcement, footer.",
+			"icon": "palette",
+			"supports": [
+				"drafts"
+			],
+			"fields": [
+				{
+					"slug": "header_layout",
+					"label": "Header layout",
+					"type": "select",
+					"required": false,
+					"defaultValue": "classic",
+					"options": [
+						{
+							"value": "classic",
+							"label": "Classic — logo left, nav center, utilities right"
+						},
+						{
+							"value": "centered",
+							"label": "Centered — brand in the middle, nav split either side"
+						},
+						{
+							"value": "overlay",
+							"label": "Overlay — transparent over the homepage hero"
+						},
+						{
+							"value": "search-first",
+							"label": "Search first — catalogue search bar + category sub-bar"
+						},
+						{
+							"value": "stacked",
+							"label": "Stacked — brand/utilities on top, full-width nav below"
+						},
+						{
+							"value": "minimal",
+							"label": "Minimal — drawer trigger, centered logo, search + cart"
+						}
+					],
+					"help": "Six storefront headers. All keep search, account and cart. Skins style every layout; they must not force one."
+				},
+				{
+					"slug": "decorative_text",
+					"label": "Decorative text",
+					"type": "select",
+					"required": false,
+					"defaultValue": "mild",
+					"options": [
+						{
+							"value": "off",
+							"label": "Off — functional headings only"
+						},
+						{
+							"value": "mild",
+							"label": "Mild — restrained editorial kickers (default)"
+						},
+						{
+							"value": "wild",
+							"label": "Wild — oversized watermarks and display flourishes"
+						}
+					],
+					"help": "Off hides eyebrows, marquees, ghost type and ornamental kickers. Mild is the starter's current look. Wild adds ambient watermarks."
+				},
+				{
+					"slug": "radius",
+					"label": "Corner radius",
+					"type": "select",
+					"required": false,
+					"defaultValue": "soft",
+					"options": [
+						{
+							"value": "sharp",
+							"label": "Sharp — square corners"
+						},
+						{
+							"value": "soft",
+							"label": "Soft — modest rounding"
+						},
+						{
+							"value": "pill",
+							"label": "Pill — fully rounded buttons and inputs"
+						}
+					]
+				},
+				{
+					"slug": "density",
+					"label": "Density",
+					"type": "select",
+					"required": false,
+					"defaultValue": "balanced",
+					"options": [
+						{
+							"value": "compact",
+							"label": "Compact — tighter padding and grids"
+						},
+						{
+							"value": "balanced",
+							"label": "Balanced"
+						},
+						{
+							"value": "airy",
+							"label": "Airy — more space between sections"
+						}
+					]
+				},
+				{
+					"slug": "font_pairing",
+					"label": "Font pairing",
+					"type": "select",
+					"required": false,
+					"defaultValue": "skin",
+					"options": [
+						{
+							"value": "skin",
+							"label": "Skin — use the active skin (or the default theme)"
+						},
+						{
+							"value": "editorial",
+							"label": "Editorial — Fraunces + Newsreader"
+						},
+						{
+							"value": "modern",
+							"label": "Modern — Outfit sans"
+						},
+						{
+							"value": "mono",
+							"label": "Mono — IBM Plex Mono"
+						}
+					],
+					"help": "Skin leaves --font-* to the active skin so uploaded skins keep their typefaces."
+				},
+				{
+					"slug": "card_ratio",
+					"label": "Product card image",
+					"type": "select",
+					"required": false,
+					"defaultValue": "landscape",
+					"options": [
+						{
+							"value": "portrait",
+							"label": "Portrait (3:4)"
+						},
+						{
+							"value": "square",
+							"label": "Square (1:1)"
+						},
+						{
+							"value": "landscape",
+							"label": "Landscape (4:3)"
+						}
+					]
+				},
+				{
+					"slug": "announcement_style",
+					"label": "Announcement bar",
+					"type": "select",
+					"required": false,
+					"defaultValue": "minimal",
+					"options": [
+						{
+							"value": "off",
+							"label": "Off"
+						},
+						{
+							"value": "minimal",
+							"label": "Minimal — static strip"
+						},
+						{
+							"value": "accent",
+							"label": "Accent — gold bar"
+						}
+					]
+				},
+				{
+					"slug": "footer_layout",
+					"label": "Footer layout",
+					"type": "select",
+					"required": false,
+					"defaultValue": "columns",
+					"options": [
+						{
+							"value": "columns",
+							"label": "Columns — brand, menus, newsletter"
+						},
+						{
+							"value": "minimal",
+							"label": "Minimal — brand and legal only"
+						},
+						{
+							"value": "editorial",
+							"label": "Editorial — large tagline, menus, no newsletter"
+						}
+					]
+				}
+			]
+		},
+		{
 			"slug": "section_headers",
 			"label": "Section Headers",
 			"labelSingular": "Section Header",
@@ -1121,78 +1320,6 @@
 	],
 	"taxonomies": [
 		{
-			"name": "product_category",
-			"label": "Product Categories",
-			"labelSingular": "Product Category",
-			"hierarchical": true,
-			"collections": [
-				"products"
-			],
-			"terms": [
-				{
-					"slug": "physical-goods",
-					"label": "Physical Goods",
-					"description": "Tangible products that ship — apparel, ceramics, accessories, and everyday objects."
-				},
-				{
-					"slug": "digital-downloads",
-					"label": "Digital Downloads",
-					"description": "Instantly-delivered files — templates, presets, fonts, e-books, or any downloadable asset."
-				},
-				{
-					"slug": "subscriptions",
-					"label": "Subscriptions",
-					"description": "Recurring products — monthly boxes, memberships, and any product billed on a schedule."
-				},
-				{
-					"slug": "bundles",
-					"label": "Bundles & Sets",
-					"description": "Grouped products sold together as a set, typically at a discount."
-				}
-			]
-		},
-		{
-			"name": "product_tag",
-			"label": "Product Tags",
-			"labelSingular": "Product Tag",
-			"hierarchical": false,
-			"collections": [
-				"products"
-			],
-			"terms": [
-				{
-					"slug": "new-arrival",
-					"label": "New Arrival",
-					"description": "Fresh additions to the shop."
-				},
-				{
-					"slug": "bestseller",
-					"label": "Bestseller",
-					"description": "Our most-loved products of the season."
-				},
-				{
-					"slug": "sale",
-					"label": "On Sale",
-					"description": "Discounted products — while stocks last."
-				},
-				{
-					"slug": "limited-edition",
-					"label": "Limited Edition",
-					"description": "Small-run drops. Once they're gone, they're gone."
-				},
-				{
-					"slug": "eco-friendly",
-					"label": "Eco-Friendly",
-					"description": "Made from recycled, renewable, or low-impact materials."
-				},
-				{
-					"slug": "gift",
-					"label": "Great as a Gift",
-					"description": "Thoughtful picks that make good presents."
-				}
-			]
-		},
-		{
 			"name": "post_category",
 			"label": "Post Categories",
 			"labelSingular": "Post Category",
@@ -1217,6 +1344,26 @@
 					"description": "Practical, gift-style roundups that help readers pick the right product for the job."
 				}
 			]
+		},
+		{
+			"name": "product_category",
+			"label": "Product Categories",
+			"labelSingular": "Product Category",
+			"hierarchical": true,
+			"collections": [
+				"products"
+			],
+			"terms": []
+		},
+		{
+			"name": "product_tag",
+			"label": "Product Tags",
+			"labelSingular": "Product Tag",
+			"hierarchical": false,
+			"collections": [
+				"products"
+			],
+			"terms": []
 		}
 	],
 	"menus": [
@@ -2836,6 +2983,23 @@
 					"footer_newsletter_cta": "Subscribe",
 					"footer_copyright": "© {year} {title}. All rights reserved.",
 					"social_pinterest": "https://pinterest.com/"
+				}
+			}
+		],
+		"appearance": [
+			{
+				"id": "appearance-main",
+				"slug": "main",
+				"status": "published",
+				"data": {
+					"header_layout": "classic",
+					"decorative_text": "mild",
+					"radius": "soft",
+					"density": "balanced",
+					"font_pairing": "skin",
+					"card_ratio": "landscape",
+					"announcement_style": "minimal",
+					"footer_layout": "columns"
 				}
 			}
 		],
