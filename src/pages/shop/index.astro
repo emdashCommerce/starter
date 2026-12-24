@@ -14,6 +14,7 @@ const { entries: allProducts, cacheHint } = await getEmDashCollection("products"
 if (cacheHint) Astro.cache.set(cacheHint);
 
 const filterParam = Astro.url.searchParams.get("type") ?? "all";
+const searchQuery = (Astro.url.searchParams.get("q") ?? "").trim();
 
 const text = await loadStorefrontTextOverrides();
 const typeLabels: Record<string, string> = {
@@ -25,9 +26,25 @@ const typeLabels: Record<string, string> = {
   external: t("shop.tabExternal", text),
 };
 
-const products = filterParam === "all"
+const typed = filterParam === "all"
   ? allProducts
   : allProducts.filter((p) => (p.data.type as string) === filterParam);
+const needle = searchQuery.toLowerCase();
+const products = needle
+  ? typed.filter((p) => {
+      const title = String(p.data.title ?? "").toLowerCase();
+      const slug = String(p.data.slug ?? "").toLowerCase();
+      return title.includes(needle) || slug.includes(needle);
+    })
+  : typed;
+
+function shopHref(type: string): string {
+  const params = new URLSearchParams();
+  if (type !== "all") params.set("type", type);
+  if (searchQuery) params.set("q", searchQuery);
+  const qs = params.toString();
+  return qs ? `/shop?${qs}` : "/shop";
+}
 
 const currency = await shopperCurrency(Astro.cookies, Astro.request);
 const fmt = (priceMap?: PriceMap) => formatPrice(priceMap, currency);
@@ -73,7 +90,7 @@ const shopHeroNl = shopHeroTitle.indexOf("\n");
 
   <!-- Page header -->
   <div class="shop-hero">
-    <div class="container">
+    <div class="container" data-watermark={t("shop.heroEyebrow", text)}>
       <p class="shop-eyebrow">{t("shop.heroEyebrow", text)}</p>
       {shopHeroNl === -1 ? (
         <h1 class="shop-title">{shopHeroTitle}</h1>
@@ -88,7 +105,7 @@ const shopHeroNl = shopHeroTitle.indexOf("\n");
     <nav class="filter-tabs" aria-label={t("shop.filterAria", text)}>
       {tabs.map((type) => (
         <a
-          href={type === "all" ? "/shop" : `/shop?type=${type}`}
+          href={shopHref(type)}
           class={`filter-tab${filterParam === type ? " active" : ""}`}
           aria-current={filterParam === type ? "page" : undefined}
         >
@@ -103,7 +120,10 @@ const shopHeroNl = shopHeroTitle.indexOf("\n");
     <!-- Result count -->
     <p class="result-count" aria-live="polite">
       {products.length} {products.length === 1 ? t("shop.productOne", text) : t("shop.productMany", text)}
-      {filterParam !== "all" && <span> · <a href="/shop">{t("shop.clearFilter", text)}</a></span>}
+      {searchQuery && <span> · “{searchQuery}”</span>}
+      {(filterParam !== "all" || searchQuery) && (
+        <span> · <a href="/shop">{t("shop.clearFilter", text)}</a></span>
+      )}
     </p>
 
     <!-- Grid -->
@@ -181,7 +201,7 @@ const shopHeroNl = shopHeroTitle.indexOf("\n");
     display: inline-flex; align-items: center; gap: .4rem;
     padding: .45rem .9rem;
     font-size: .82rem; font-weight: 500;
-    border-radius: 100px;
+    border-radius: var(--radius);
     border: 1px solid var(--border-mid);
     color: var(--text-muted);
     transition: color .2s, border-color .2s, background .2s;

@@ -4,6 +4,8 @@
    Fonts  : Fraunces (display) · DM Sans (body) · DM Mono (prices)
    ══════════════════════════════════════════════════════════════ */
 
+@import "./appearance.css";
+
 :root {
   color-scheme: dark;
 
@@ -46,6 +48,7 @@
   --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
   --font-sans:    "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono:    "DM Mono", "Courier New", monospace;
+  --font-serif:   var(--font-display);
 
   /* Layout */
   --wide:   84rem;
