@@ -1,5 +1,16 @@
 # @dashcommerce/starter
 
+## 0.4.6
+
+### Minor Changes
+
+- Storefront appearance customizer: merchants can pick decorative type, one of six headers, and look-and-feel presets without forking the template or fighting DashCommerce skins.
+
+  - **Decorative text** (`off` / `mild` / `wild`) on `html[data-decorative]`. Off removes eyebrows, marquees, ghost watermarks and ornamental kickers. Mild is the current editorial kickers. Wild adds oversized ambient type.
+  - **Six headers** (`classic`, `centered`, `overlay`, `search-first`, `stacked`, `minimal`). All keep working nav, search (`/shop?q=`), account and cart on desktop and mobile. Overlay is transparent over the homepage hero and turns solid on scroll and inner pages.
+  - **Look and feel:** radius (`sharp` / `soft` / `pill`), density (`compact` / `balanced` / `airy`), font pairing (`skin` / `editorial` / `modern` / `mono`), product card ratio (`portrait` / `square` / `landscape`), announcement bar (`off` / `minimal` / `accent`), footer (`columns` / `minimal` / `editorial`). Driven by `data-*` attributes and CSS variables so skins can restyle every combination.
+  - Persisted on Content → Appearance (`appearance` / slug `main`). Env defaults in `.env.example`. Preview with `?header=centered&decorative=wild&radius=pill` when the visitor is an admin, `allowSkinPreview` is on, or `APPEARANCE_PREVIEW=1`. Preview keys stay out of the canonical URL.
+
 ## 0.4.5
 
 ### Patch Changes
