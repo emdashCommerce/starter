@@ -427,6 +427,7 @@ const marqueeLoop = marqueeItems.length
 
   <!-- ═══════════ HERO SLIDER ═══════════ -->
   <section class="hero-slider" aria-label="Featured collections">
+    <p class="deco-watermark" aria-hidden="true">{meta.title}</p>
     {heroSlides.map((slide, i) => (
       <div
         class={`hero-slide hero-bg-${slide.bgType} hero-layout-${slide.layout}${slide.bgType === "gradient" && slide.bgCustom ? " hero-bg-custom" : ""}${i === 0 ? " active" : ""}`}

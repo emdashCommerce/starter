@@ -1,0 +1,116 @@
+---
+/**
+ * Desktop mega-menu list. Used once per visible nav region so a layout
+ * never duplicates links (classic/overlay: one row; centered: split left/right;
+ * stacked/search-first: the sub-bar).
+ */
+import { loadStorefrontTextOverrides, t } from "@dashcommerce/core/astro";
+import "../styles/header-nav.css";
+
+interface MenuLink {
+	label: string;
+	url?: string;
+	cssClasses?: string;
+	titleAttr?: string;
+	children?: MenuLink[];
+}
+
+interface Props {
+	items: MenuLink[];
+	class?: string;
+}
+
+const { items, class: className = "main-nav" } = Astro.props;
+const text = await loadStorefrontTextOverrides();
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const currentSearch = Astro.url.search;
+function isActive(href: string | undefined): boolean {
+	if (!href || href === "#") return false;
+	const [rawPath, rawQuery = ""] = href.split("?");
+	const target = rawPath.replace(/\/+$/, "") || "/";
+	if (rawQuery) {
+		return currentPath === target && currentSearch === `?${rawQuery}`;
+	}
+	if (target === "/") return currentPath === "/";
+	return currentPath === target || currentPath.startsWith(`${target}/`);
+}
+---
+
+<nav class={className} aria-label={t("header.mainNav", text)}>
+	{items.map((link) => {
+		const hasChildren = link.children && link.children.length > 0;
+		const classes = link.cssClasses ?? "";
+		const active = isActive(link.url);
+		return (
+			<div class={`nav-item${hasChildren ? " has-mega" : ""}`}>
+				<a
+					href={link.url}
+					class={`nav-link${classes.includes("is-accent") ? " is-accent" : ""}${active ? " is-active" : ""}`}
+					aria-current={active ? "page" : undefined}
+				>
+					{link.label}
+					{hasChildren && (
+						<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+							<path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					)}
+				</a>
+
+				{hasChildren && (
+					<div class="mega-menu" role="region" aria-label={t("header.megaCategories", text, { label: link.label })}>
+						<div class="mega-inner">
+							<div class="mega-header">
+								<p class="mega-eyebrow">{t("header.browse", text, { label: link.label.toLowerCase() })}</p>
+								<a href={link.url} class="mega-all">{t("header.viewAll", text)}</a>
+							</div>
+							{link.children?.some((c) => c.children && c.children.length > 0) ? (
+								<div class="mega-cols">
+									{link.children.map((cat) => (
+										<div class={`mega-col ${cat.cssClasses ?? ""}`.trim()}>
+											<a href={cat.url} class="mega-col-title">{cat.label}</a>
+											{cat.titleAttr && <p class="mega-col-desc">{cat.titleAttr}</p>}
+											{cat.children && cat.children.length > 0 && (
+												<ul class="mega-sublist">
+													{cat.children.map((sub) => (
+														<li>
+															<a href={sub.url} class="mega-sublink">{sub.label}</a>
+															{sub.children && sub.children.length > 0 && (
+																<ul class="mega-sublist mega-sublist--deep">
+																	{sub.children.map((leaf) => (
+																		<li>
+																			<a href={leaf.url} class="mega-sublink mega-sublink--deep">{leaf.label}</a>
+																		</li>
+																	))}
+																</ul>
+															)}
+														</li>
+													))}
+												</ul>
+											)}
+										</div>
+									))}
+								</div>
+							) : (
+								<div class="mega-cats">
+									{link.children.map((cat) => (
+										<a
+											href={cat.url}
+											class={`mega-cat ${cat.cssClasses ?? ""}`.trim()}
+										>
+											<div class="mega-cat-bg"></div>
+											<div class="mega-cat-body">
+												<strong>{cat.label}</strong>
+												{cat.titleAttr && <span>{cat.titleAttr}</span>}
+											</div>
+										</a>
+									))}
+								</div>
+							)}
+						</div>
+					</div>
+				)}
+			</div>
+		);
+	})}
+</nav>

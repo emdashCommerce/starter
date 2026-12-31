@@ -151,7 +151,7 @@ const hasAnything = Boolean(titleRaw || eyebrow || subtitle);
 ---
 
 {hasAnything && renderMode === "compact" && (
-	<header class={`sh-compact sh-align-${alignment} sh-theme-${theme}`}>
+	<header class={`sh-compact sh-align-${alignment} sh-theme-${theme}`} data-watermark={eyebrow}>
 		{eyebrow && <p class="sh-eyebrow">{eyebrow}</p>}
 		<h2 class="sh-title">
 			{titleParts.first}
@@ -220,7 +220,7 @@ const hasAnything = Boolean(titleRaw || eyebrow || subtitle);
 			<div class="sh-band-overlay" style={`background: ${bgOverlay};`}></div>
 		)}
 
-		<div class="container sh-band-inner">
+		<div class="container sh-band-inner" data-watermark={eyebrow}>
 			{eyebrow && <p class="sh-eyebrow">{eyebrow}</p>}
 			<h2 class="sh-title">
 				{titleParts.first}
